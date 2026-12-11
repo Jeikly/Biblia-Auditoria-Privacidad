@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblia de Auditoría · Privacidad y Protección de Datos</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#17202e;--mute:#5b6678;--line:#dfe4ec;--navy:#13294b;--acc:#1f6feb;
+--c1581:#b42318;--c1377:#b54708;--cgdpr:#1849a9;--ciso:#067647;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+header{background:var(--navy);color:#fff;padding:22px 24px 18px}
+header .wrap{max-width:1240px;margin:0 auto}
+header h1{margin:0;font-size:24px;letter-spacing:.2px}
+header p{margin:4px 0 0;color:#c7d2e6;font-size:14px}
+.searchbar{max-width:1240px;margin:-0px auto 0;padding:16px 24px 0}
+.sbox{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 6px 4px 14px;box-shadow:0 2px 6px rgba(16,24,40,.06)}
+.sbox svg{flex:none;color:var(--mute)}
+#q{flex:1;border:0;outline:0;font-size:17px;padding:12px 10px;background:transparent;color:var(--ink)}
+#clear{border:0;background:#eef1f6;color:var(--mute);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.filters .lbl{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin-right:2px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+main{max-width:1240px;margin:0 auto;padding:16px 24px 40px;display:grid;grid-template-columns:290px 1fr;gap:20px;align-items:start}
+aside{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+aside h2{font-size:14px;margin:0 0 4px}
+aside .sub{font-size:12px;color:var(--mute);margin:0 0 12px}
+.cloud{display:flex;flex-wrap:wrap;gap:6px}
+.kw{border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:4px 8px;cursor:pointer;color:var(--ink);font-size:13px;line-height:1.2}
+.kw b{font-weight:600;color:var(--mute);font-size:11px;margin-left:4px}
+.kw.on{background:var(--acc);border-color:var(--acc);color:#fff}.kw.on b{color:#dbe7ff}
+.kw.w2{font-size:14px}.kw.w3{font-size:15px;font-weight:600}
+.status{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;color:var(--mute);font-size:14px}
+.status .active{color:var(--ink)}
+.status button{border:0;background:none;color:var(--acc);cursor:pointer;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;border-top:4px solid var(--m)}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ref{font-size:12px;font-weight:600;color:var(--m);text-transform:none}
+.id{font-size:11px;color:var(--mute);background:#f1f3f7;border-radius:6px;padding:2px 6px;flex:none}
+.card h3{margin:4px 0 10px;font-size:17px}
+.f{margin:8px 0}
+.f .t{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.f ul{margin:2px 0 0;padding-left:18px}.f li{margin:1px 0}
+.tec{display:inline-block;font-size:11px;font-weight:600;background:#eef4ff;color:#1849a9;border-radius:6px;padding:1px 7px;margin:0 4px 3px 0}
+.f.r{background:#fff6f5;border-left:3px solid #f04438;padding:6px 10px;border-radius:0 8px 8px 0}
+.tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
+.tags .kw{font-size:12px;padding:2px 7px}
+mark{background:#fff0a8;color:inherit;border-radius:3px;padding:0 1px}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:30px;text-align:center;color:var(--mute)}
+footer{max-width:1240px;margin:0 auto;padding:0 24px 30px;color:var(--mute);font-size:12px}
+@media (max-width:860px){main{grid-template-columns:1fr}aside{position:static;max-height:none}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Biblia de Auditoría de Sistemas · Privacidad y Protección de Datos</h1>
+<p>Consulta rápida para el auditor: Ley 1581 de 2012 · Decreto 1377 de 2013 · GDPR (UE 2016/679) · ISO/IEC 27701 — Grupo 12 · Jeikly Anderson Torres Castro</p>
+</div></header>
+
+<div class="searchbar">
+ <div class="sbox">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q" type="search" autocomplete="off" placeholder="Busca por palabra, numeral o control… ej.: consentimiento, art 33, 72 horas, 7.4, RNBD" aria-label="Buscar">
+  <button id="clear" title="Limpiar búsqueda y filtros">Limpiar</button>
+ </div>
+ <div class="filters" id="fMarco"><span class="lbl">Marco</span></div>
+ <div class="filters" id="fTec"><span class="lbl">Técnica</span></div>
+</div>
+
+<main>
+ <aside>
+  <h2>Índice de palabras clave</h2>
+  <p class="sub" id="kwsub"></p>
+  <div class="cloud" id="cloud"></div>
+ </aside>
+ <section>
+  <div class="status"><span id="count"></span><button id="reset" hidden>Quitar filtros</button></div>
+  <div class="grid" id="list"></div>
+ </section>
+</main>
+<footer>Fichas de síntesis con fines académicos (Auditoría de Sistemas). Referencias ISO/IEC 27701 según la edición 2019; los artículos de la Ley 1581 y el Decreto 1377 (compilado en el Decreto Único 1074 de 2015) y del GDPR según sus textos oficiales. Atajo: pulsa <b>/</b> para buscar.</footer>
+
+<script>
+const FICHAS = [
+/* ===================== LEY 1581 DE 2012 (Colombia) ===================== */
+{id:"L-01", marco:"Ley 1581", ref:"Ley 1581 de 2012 · Art. 4", titulo:"Principios del tratamiento",
+ objetivo:"Verificar que todo tratamiento cumpla los principios de legalidad, finalidad, libertad, veracidad, transparencia, acceso y circulación restringida, seguridad y confidencialidad.",
+ evidencia:["Política de tratamiento que desarrolle los principios","Inventario de bases de datos con finalidad documentada","Matriz de cumplimiento por principio"],
+ prueba:"Indagación al responsable del tratamiento e inspección de la política contra el inventario de bases.",
+ riesgo:"Tratamientos sin base legal o con finalidades no informadas, expuestos a investigación y sanción de la SIC.",
+ kw:["principios","finalidad","habeas data"]},
+
+{id:"L-02", marco:"Ley 1581", ref:"Ley 1581 de 2012 · Arts. 5 y 6", titulo:"Tratamiento de datos sensibles",
+ objetivo:"Asegurar que los datos sensibles (salud, biometría, origen étnico, orientación política, religiosa o sexual) solo se traten con autorización explícita o por excepción legal.",
+ evidencia:["Formularios que informan que responder datos sensibles es facultativo","Autorizaciones explícitas archivadas","Clasificación de bases que contienen datos sensibles"],
+ prueba:"Inspección de una muestra de autorizaciones; CAATs para localizar campos sensibles (huella, diagnóstico, foto) en las bases.",
+ riesgo:"Discriminación o daño al titular y sanciones agravadas por tratar datos sensibles sin autorización explícita.",
+ kw:["datos sensibles","biometría","autorización"]},
+
+{id:"L-03", marco:"Ley 1581", ref:"Ley 1581 de 2012 · Art. 7 · Decreto 1377 Art. 12", titulo:"Datos de niños, niñas y adolescentes",
+ objetivo:"Comprobar que el tratamiento de datos de menores responda a su interés superior, respete sus derechos fundamentales y cuente con autorización del representante legal.",
+ evidencia:["Autorizaciones firmadas por padres o representantes","Registro de la opinión del menor según su madurez","Listado de bases con datos de menores"],
+ prueba:"Inspección de muestra de registros de menores contra autorizaciones; indagación sobre el proceso de captura.",
+ riesgo:"Vulneración de derechos fundamentales de menores, considerada de especial gravedad por la autoridad.",
+ kw:["menores","datos sensibles","autorización"]},
+
+{id:"L-04", marco:"Ley 1581", ref:"Ley 1581 de 2012 · Art. 8", titulo:"Derechos de los titulares",
+ objetivo:"Verificar que el titular pueda conocer, actualizar, rectificar, pedir prueba de la autorización, revocarla, solicitar supresión y acceder gratis a sus datos.",
+ evidencia:["Canal de atención publicado (correo, formulario, oficina)","Procedimiento documentado de atención de derechos","Registro de solicitudes atendidas"],
+ prueba:"Re-ejecución: radicar una solicitud de prueba por el canal oficial y medir la respuesta.",
+ riesgo:"Imposibilidad de ejercer derechos, lo que genera quejas ante la SIC y órdenes de cumplimiento.",
+ kw:["derechos del titular","habeas data","revocatoria","supresión"]},
+
+{id:"L-05", marco:"Ley 1581", ref:"Ley 1581 de 2012 · Art. 9 · Decreto 1377 Art. 7", titulo:"Autorización del titular",
+ objetivo:"Confirmar que existe autorización previa, expresa e informada, obtenida por un medio que permita consultarla después.",
+ evidencia:["Copia de autorizaciones (escrita, oral grabada o conducta inequívoca)","Trazabilidad de fecha, canal y versión del texto","Texto de autorización vigente"],
+ prueba:"CAATs para extraer una muestra aleatoria de titulares de la base e inspeccionar la prueba de su autorización.",
+ riesgo:"Tratar datos sin autorización demostrable, una de las causas más frecuentes de sanción.",
+ kw:["autorización","consentimiento"]},
+
+{id:"L-06", marco:"Ley 1581", ref:"Ley 1581 de 2012 · Art. 10", titulo:"Casos en que no se requiere autorización",
+ objetivo:"Validar que las excepciones (orden de entidad pública, datos públicos, urgencia médica, fines históricos o estadísticos, registro civil) estén justificadas.",
+ evidencia:["Inventario de tratamientos amparados en excepción","Justificación jurídica de cada excepción","Requerimientos oficiales recibidos"],
+ prueba:"Indagación al área jurídica e inspección de los soportes de cada excepción invocada.",
+ riesgo:"Uso abusivo de excepciones para evitar pedir autorización.",
+ kw:["datos públicos","autorización"]},
+
+{id:"L-07", marco:"Ley 1581", ref:"Ley 1581 de 2012 · Art. 12 · Decreto 1377 Arts. 14-16", titulo:"Deber de informar y aviso de privacidad",
+ objetivo:"Verificar que al recolectar datos se informe la finalidad, los derechos, el carácter facultativo de datos sensibles y la identificación del responsable.",
+ evidencia:["Aviso de privacidad publicado y visible","Formularios web y físicos con cláusula informativa","Enlace a la política de tratamiento"],
+ prueba:"Observación de los puntos de recolección (web, app, recepción, call center).",
+ riesgo:"Titulares sin conocer el uso de sus datos: falta de transparencia y autorización viciada.",
+ kw:["aviso de privacidad","transparencia","finalidad"]},
+
+{id:"L-08", marco:"Ley 1581", ref:"Ley 1581 de 2012 · Arts. 14 y 15", titulo:"Consultas y reclamos",
+ objetivo:"Comprobar que las consultas se respondan en 10 días hábiles (prorrogables 5) y los reclamos en 15 días hábiles (prorrogables 8).",
+ evidencia:["Registro de PQR con fechas de radicación y respuesta","Procedimiento de consultas y reclamos","Marca de “reclamo en trámite” en la base"],
+ prueba:"CAATs sobre el registro de PQR para calcular tiempos de respuesta; re-ejecución con una solicitud de prueba.",
+ riesgo:"Incumplir los plazos legales, que habilita al titular a quejarse ante la SIC.",
+ kw:["consultas y reclamos","plazos","derechos del titular"]},
+
+{id:"L-09", marco:"Ley 1581", ref:"Ley 1581 de 2012 · Art. 17", titulo:"Deberes de los responsables del tratamiento",
+ objetivo:"Verificar que el responsable conserve la autorización, garantice la seguridad, actualice la información, tramite PQR y tenga un manual interno de políticas.",
+ evidencia:["Manual interno de políticas y procedimientos","Lista de chequeo de deberes con responsables","Reportes enviados a la SIC"],
+ prueba:"Indagación con el oficial de protección de datos e inspección de cada deber contra su evidencia.",
+ riesgo:"Incumplimiento de deberes legales, sancionable con multas de hasta 2.000 SMMLV.",
+ kw:["responsable","seguridad"]},
+
+{id:"L-10", marco:"Ley 1581", ref:"Ley 1581 de 2012 · Art. 18 · Decreto 1377 Art. 25", titulo:"Encargados y contrato de transmisión",
+ objetivo:"Confirmar que los encargados traten datos solo por instrucción del responsable, con un contrato que fije alcance, seguridad y confidencialidad.",
+ evidencia:["Listado de encargados (nómina, nube, call center, mensajería)","Contratos con cláusulas de transmisión de datos","Evaluaciones o auditorías al encargado"],
+ prueba:"Inspección de contratos contra el listado de proveedores; indagación con el encargado.",
+ riesgo:"Fuga o uso indebido de datos en un tercero, del que responde también el responsable.",
+ kw:["encargado","terceros","transmisión","contrato"]},
+
+{id:"L-11", marco:"Ley 1581", ref:"Ley 1581 de 2012 · Art. 25 · Decreto 090 de 2018", titulo:"Registro Nacional de Bases de Datos (RNBD)",
+ objetivo:"Verificar que las bases estén inscritas en el RNBD de la SIC cuando la entidad está obligada, y que la información esté actualizada.",
+ evidencia:["Constancia de inscripción en el RNBD","Inventario interno de bases","Actualizaciones reportadas ante cambios"],
+ prueba:"Inspección cruzando el inventario interno con lo inscrito en el RNBD.",
+ riesgo:"Bases no registradas u ocultas, con sanción y pérdida de control sobre los datos.",
+ kw:["RNBD","SIC","inventario de datos"]},
+
+{id:"L-12", marco:"Ley 1581", ref:"Ley 1581 de 2012 · Art. 26", titulo:"Transferencia internacional de datos",
+ objetivo:"Asegurar que no se transfieran datos a países sin nivel adecuado de protección, salvo autorización expresa u otra excepción legal.",
+ evidencia:["Inventario de flujos internacionales (incluye nube)","Verificación del país frente a la lista de la SIC","Declaración de conformidad o contratos con garantías"],
+ prueba:"Inspección de contratos de nube y revisión de la región configurada para el almacenamiento.",
+ riesgo:"Datos alojados en jurisdicciones sin protección adecuada, por fuera del control del titular.",
+ kw:["transferencia internacional","nube","transmisión"]},
+
+{id:"L-13", marco:"Ley 1581", ref:"Ley 1581 de 2012 · Arts. 19, 22 y 23", titulo:"Vigilancia de la SIC y sanciones",
+ objetivo:"Dimensionar la exposición sancionatoria: multas de hasta 2.000 SMMLV, suspensión de actividades hasta 6 meses y cierre de operaciones.",
+ evidencia:["Historial de requerimientos o investigaciones de la SIC","Matriz de riesgo legal","Planes de acción por hallazgos previos"],
+ prueba:"Indagación al área jurídica e inspección de comunicaciones con la autoridad.",
+ riesgo:"Sanciones económicas, cierre de operaciones y daño reputacional.",
+ kw:["sanciones","SIC"]},
+
+{id:"L-14", marco:"Ley 1581", ref:"Ley 1581 de 2012 · Art. 17 lit. n · Circular Única SIC", titulo:"Reporte de incidentes de seguridad a la SIC",
+ objetivo:"Verificar que las violaciones a los códigos de seguridad se informen a la SIC (por el RNBD, dentro de los 15 días hábiles siguientes a su detección).",
+ evidencia:["Procedimiento de gestión de incidentes con datos personales","Bitácora de incidentes","Constancia de reporte ante la SIC"],
+ prueba:"Inspección de la bitácora de incidentes contra los reportes enviados; re-ejecución con un simulacro.",
+ riesgo:"Incidentes ocultos, sin contención ni aviso a la autoridad.",
+ kw:["incidentes","brechas","SIC","seguridad"]},
+
+/* ===================== DECRETO 1377 DE 2013 (DUR 1074 de 2015) ===================== */
+{id:"D-01", marco:"Decreto 1377", ref:"Decreto 1377 de 2013 · Art. 13 (DUR 1074/2015 2.2.2.25.3.1)", titulo:"Política de tratamiento de la información",
+ objetivo:"Comprobar que la política esté publicada e incluya identificación del responsable, finalidades, derechos, área de PQR, procedimiento y vigencia.",
+ evidencia:["Política publicada y versionada","Acta de aprobación por la dirección","Checklist del contenido mínimo"],
+ prueba:"Inspección de la política contra el checklist del contenido mínimo exigido.",
+ riesgo:"Política incompleta o inexistente, que invalida la información dada al titular.",
+ kw:["política de tratamiento","transparencia"]},
+
+{id:"D-02", marco:"Decreto 1377", ref:"Decreto 1377 de 2013 · Art. 11 (DUR 2.2.2.25.2.8)", titulo:"Limitación temporal y supresión",
+ objetivo:"Verificar que los datos se conserven solo el tiempo razonable y necesario para la finalidad, y se supriman después.",
+ evidencia:["Tabla de retención documental por base","Registros o actas de supresión","Procedimiento de borrado seguro"],
+ prueba:"CAATs: consultas a la base para hallar registros más antiguos que el plazo de retención.",
+ riesgo:"Acumulación de datos innecesarios que amplía el impacto de una fuga.",
+ kw:["retención","supresión","minimización"]},
+
+{id:"D-03", marco:"Decreto 1377", ref:"Decreto 1377 de 2013 · Arts. 26 y 27 (DUR 2.2.2.25.6.1-2)", titulo:"Responsabilidad demostrada (accountability)",
+ objetivo:"Confirmar que la entidad puede demostrar a la SIC medidas apropiadas y efectivas: un programa integral de gestión de datos personales.",
+ evidencia:["Programa Integral de Gestión de Datos Personales","Designación del oficial de protección de datos","Capacitaciones y auditorías internas registradas"],
+ prueba:"Indagación con la alta dirección e inspección de las evidencias del programa.",
+ riesgo:"No poder demostrar diligencia, lo que agrava la sanción ante un incidente.",
+ kw:["responsabilidad demostrada","oficial de protección de datos"]},
+
+/* ===================== GDPR (Reglamento UE 2016/679) ===================== */
+{id:"G-01", marco:"GDPR", ref:"GDPR · Art. 3", titulo:"Ámbito territorial",
+ objetivo:"Determinar si el GDPR aplica a una organización fuera de la UE porque ofrece bienes o servicios a personas en la UE o monitorea su comportamiento.",
+ evidencia:["Análisis de aplicabilidad documentado","Mercados y clientes atendidos en la UE","Designación de representante en la UE (Art. 27) si aplica"],
+ prueba:"Indagación al área comercial e inspección de la web (idiomas, monedas, envíos a la UE).",
+ riesgo:"Ignorar obligaciones europeas aplicables y quedar expuesto a multas de una autoridad de la UE.",
+ kw:["ámbito territorial","GDPR"]},
+
+{id:"G-02", marco:"GDPR", ref:"GDPR · Art. 5", titulo:"Principios relativos al tratamiento",
+ objetivo:"Verificar licitud, lealtad y transparencia, limitación de finalidad, minimización, exactitud, limitación del plazo, integridad y confidencialidad, y responsabilidad proactiva.",
+ evidencia:["Registro de actividades con finalidad y plazo","Política de minimización","Evidencia de responsabilidad proactiva"],
+ prueba:"Inspección del registro de actividades frente a los siete principios.",
+ riesgo:"Tratamiento desproporcionado o excesivo, sancionable con el tope máximo de multas.",
+ kw:["principios","minimización","finalidad","responsabilidad demostrada"]},
+
+{id:"G-03", marco:"GDPR", ref:"GDPR · Art. 6", titulo:"Bases jurídicas del tratamiento",
+ objetivo:"Confirmar que cada tratamiento tiene una base legal: consentimiento, contrato, obligación legal, interés vital, interés público o interés legítimo.",
+ evidencia:["Base jurídica documentada por actividad","Evaluación de interés legítimo (prueba de ponderación)","Contratos u obligaciones que la soporten"],
+ prueba:"Inspección del registro de actividades e indagación sobre la elección de cada base.",
+ riesgo:"Tratamiento ilícito por falta de base legal válida.",
+ kw:["bases legales","consentimiento"]},
+
+{id:"G-04", marco:"GDPR", ref:"GDPR · Arts. 7 y 8", titulo:"Condiciones del consentimiento",
+ objetivo:"Verificar que el consentimiento sea demostrable, distinguible de otros asuntos, libre y que retirarlo sea tan fácil como darlo (menores: 16 años, o hasta 13 según el Estado).",
+ evidencia:["Registros de consentimiento con fecha y versión","Pantallas o formularios de captura","Mecanismo de retiro funcionando"],
+ prueba:"Re-ejecución: otorgar y retirar un consentimiento de prueba y verificar el registro.",
+ riesgo:"Consentimientos inválidos que dejan sin base legal el tratamiento.",
+ kw:["consentimiento","revocatoria","menores"]},
+
+{id:"G-05", marco:"GDPR", ref:"GDPR · Art. 9", titulo:"Categorías especiales de datos",
+ objetivo:"Asegurar que datos de salud, biométricos, genéticos, ideológicos u orientación sexual solo se traten bajo una excepción del Art. 9.2.",
+ evidencia:["Inventario de categorías especiales","Excepción del Art. 9.2 documentada","Controles reforzados (cifrado, acceso restringido)"],
+ prueba:"CAATs para identificar campos de categorías especiales; inspección de controles de acceso.",
+ riesgo:"Daños graves a los derechos y libertades del interesado.",
+ kw:["datos sensibles","biometría"]},
+
+{id:"G-06", marco:"GDPR", ref:"GDPR · Arts. 12, 13 y 14", titulo:"Transparencia e información al interesado",
+ objetivo:"Verificar que se informe de forma concisa y accesible: responsable, DPO, fines, base legal, destinatarios, transferencias, plazos y derechos.",
+ evidencia:["Aviso de privacidad por canal de recolección","Información cuando los datos no vienen del interesado (Art. 14)","Versiones del aviso"],
+ prueba:"Observación de los formularios e inspección del aviso contra el contenido de los Arts. 13 y 14.",
+ riesgo:"Falta de transparencia que vicia el consentimiento y genera quejas.",
+ kw:["aviso de privacidad","transparencia"]},
+
+{id:"G-07", marco:"GDPR", ref:"GDPR · Arts. 15 a 22", titulo:"Derechos del interesado",
+ objetivo:"Comprobar que se atiendan acceso, rectificación, supresión (olvido), limitación, portabilidad, oposición y decisiones automatizadas en un mes (prorrogable dos).",
+ evidencia:["Procedimiento de atención de derechos","Registro de solicitudes con plazos","Formato de exportación para portabilidad"],
+ prueba:"Re-ejecución de una solicitud de acceso y otra de portabilidad; CAATs sobre tiempos de respuesta.",
+ riesgo:"Incumplimiento de derechos, causa frecuente de reclamaciones ante la autoridad.",
+ kw:["derechos del titular","supresión","portabilidad","decisiones automatizadas","plazos"]},
+
+{id:"G-08", marco:"GDPR", ref:"GDPR · Art. 25", titulo:"Protección de datos desde el diseño y por defecto",
+ objetivo:"Verificar que los sistemas incorporen medidas de privacidad desde su diseño y que, por defecto, solo se traten los datos necesarios.",
+ evidencia:["Requisitos de privacidad en el ciclo de desarrollo","Configuraciones por defecto restrictivas","Uso de seudonimización"],
+ prueba:"Inspección de historias de usuario o requisitos; observación de la configuración por defecto de la aplicación.",
+ riesgo:"Sistemas que recogen y exponen más datos de los necesarios.",
+ kw:["privacidad por diseño","minimización","seudonimización"]},
+
+{id:"G-09", marco:"GDPR", ref:"GDPR · Art. 28", titulo:"Encargado del tratamiento",
+ objetivo:"Confirmar contratos con encargados que fijen objeto, duración, instrucciones, confidencialidad, seguridad, subencargados y devolución o borrado.",
+ evidencia:["Acuerdos de tratamiento de datos (DPA)","Autorización de subencargados","Evaluación de garantías del encargado"],
+ prueba:"Inspección de los DPA contra el contenido del Art. 28.3.",
+ riesgo:"Terceros sin obligaciones contractuales sobre los datos.",
+ kw:["encargado","contrato","subencargados","terceros"]},
+
+{id:"G-10", marco:"GDPR", ref:"GDPR · Art. 30", titulo:"Registro de actividades de tratamiento (RAT)",
+ objetivo:"Verificar que exista y se mantenga un registro con fines, categorías de datos e interesados, destinatarios, transferencias, plazos y medidas de seguridad.",
+ evidencia:["Registro de actividades actualizado","Responsable de mantenerlo","Fecha de última revisión"],
+ prueba:"Inspección del registro y CAATs comparando las bases reales con las declaradas.",
+ riesgo:"Desconocimiento de qué datos se tratan, que impide controlarlos.",
+ kw:["registro de actividades","inventario de datos"]},
+
+{id:"G-11", marco:"GDPR", ref:"GDPR · Art. 32", titulo:"Seguridad del tratamiento",
+ objetivo:"Comprobar medidas técnicas y organizativas según el riesgo: seudonimización, cifrado, confidencialidad, resiliencia, restauración y pruebas periódicas.",
+ evidencia:["Evaluación de riesgos de seguridad","Configuración de cifrado en reposo y tránsito","Resultados de pruebas de restauración y de penetración"],
+ prueba:"Inspección de configuraciones; re-ejecución de una restauración de respaldo.",
+ riesgo:"Acceso no autorizado, pérdida o alteración de datos personales.",
+ kw:["seguridad","cifrado","seudonimización"]},
+
+{id:"G-12", marco:"GDPR", ref:"GDPR · Arts. 33 y 34", titulo:"Notificación de violaciones de seguridad",
+ objetivo:"Verificar que las brechas se notifiquen a la autoridad en 72 horas y a los interesados sin dilación cuando haya alto riesgo; todas deben documentarse.",
+ evidencia:["Procedimiento de respuesta a brechas","Registro interno de violaciones","Notificaciones enviadas con su fecha y hora"],
+ prueba:"Inspección del registro de brechas; re-ejecución de un simulacro midiendo el tiempo hasta la notificación.",
+ riesgo:"Notificación tardía que suma una infracción adicional a la brecha.",
+ kw:["brechas","incidentes","72 horas"]},
+
+{id:"G-13", marco:"GDPR", ref:"GDPR · Art. 35", titulo:"Evaluación de impacto (EIPD / DPIA)",
+ objetivo:"Confirmar que se haga una evaluación de impacto antes de tratamientos de alto riesgo (perfilado, categorías especiales a gran escala, vigilancia sistemática).",
+ evidencia:["Criterios para decidir cuándo hacer una EIPD","EIPD realizadas y aprobadas","Consulta previa a la autoridad si el riesgo persiste (Art. 36)"],
+ prueba:"Inspección de las EIPD frente a los proyectos de alto riesgo identificados.",
+ riesgo:"Lanzar tratamientos de alto riesgo sin medidas de mitigación.",
+ kw:["EIPD","riesgos","privacidad por diseño"]},
+
+{id:"G-14", marco:"GDPR", ref:"GDPR · Arts. 37, 38 y 39", titulo:"Delegado de protección de datos (DPO)",
+ objetivo:"Verificar que se designe un DPO cuando sea obligatorio, con independencia, recursos y acceso a la alta dirección.",
+ evidencia:["Acta de designación y comunicación a la autoridad","Funciones documentadas del DPO","Informes del DPO a la dirección"],
+ prueba:"Indagación con el DPO e inspección de su designación y reportes.",
+ riesgo:"Falta de supervisión independiente del cumplimiento.",
+ kw:["oficial de protección de datos"]},
+
+{id:"G-15", marco:"GDPR", ref:"GDPR · Arts. 44 a 49", titulo:"Transferencias internacionales",
+ objetivo:"Confirmar que las transferencias fuera del EEE se basen en decisión de adecuación, garantías adecuadas (cláusulas tipo, normas corporativas) o excepciones.",
+ evidencia:["Mapa de transferencias internacionales","Cláusulas contractuales tipo firmadas","Evaluación de impacto de la transferencia"],
+ prueba:"Inspección de contratos y de la ubicación de los servidores de los proveedores.",
+ riesgo:"Transferencias ilícitas a países sin protección equivalente.",
+ kw:["transferencia internacional","nube","contrato"]},
+
+{id:"G-16", marco:"GDPR", ref:"GDPR · Art. 83", titulo:"Multas administrativas",
+ objetivo:"Dimensionar la exposición: hasta 10 M€ o el 2 % de la facturación mundial, y hasta 20 M€ o el 4 % para infracciones de principios y derechos.",
+ evidencia:["Matriz de riesgo legal","Historial de requerimientos de autoridades","Seguros o provisiones"],
+ prueba:"Indagación al área jurídica y financiera.",
+ riesgo:"Impacto financiero y reputacional severo.",
+ kw:["sanciones"]},
+
+/* ===================== ISO/IEC 27701:2019 ===================== */
+{id:"I-01", marco:"ISO 27701", ref:"ISO/IEC 27701:2019 · Cl. 5.2.1 y 5.2.2", titulo:"Contexto del PIMS y rol de la organización",
+ objetivo:"Verificar que la organización determine si actúa como responsable o encargado y qué leyes y contratos de privacidad le aplican.",
+ evidencia:["Documento de contexto y alcance del PIMS","Matriz de requisitos legales (Ley 1581, GDPR)","Rol declarado por proceso"],
+ prueba:"Inspección del alcance del PIMS e indagación con el líder del sistema.",
+ riesgo:"Un PIMS mal definido que deja tratamientos sin cubrir.",
+ kw:["PIMS","responsable","encargado"]},
+
+{id:"I-02", marco:"ISO 27701", ref:"ISO/IEC 27701:2019 · Cl. 5.4.1.2 y 5.4.1.3", titulo:"Evaluación y tratamiento de riesgos de privacidad",
+ objetivo:"Comprobar que la evaluación de riesgos del SGSI incluya los riesgos para los titulares de datos personales (PII).",
+ evidencia:["Metodología de riesgos que incluye privacidad","Matriz de riesgos con impactos al titular","Declaración de aplicabilidad (SoA) extendida"],
+ prueba:"Inspección de la matriz de riesgos y de la SoA.",
+ riesgo:"Riesgos de privacidad sin identificar ni tratar.",
+ kw:["riesgos","PIMS"]},
+
+{id:"I-03", marco:"ISO 27701", ref:"ISO/IEC 27701:2019 · Cl. 6.3.1.1", titulo:"Roles y punto de contacto de privacidad",
+ objetivo:"Verificar que se designe un responsable o punto de contacto de privacidad para los titulares y la autoridad.",
+ evidencia:["Designación formal del punto de contacto","Organigrama con roles de privacidad","Datos de contacto publicados"],
+ prueba:"Indagación e inspección de la designación.",
+ riesgo:"Falta de responsable visible para atender titulares y autoridades.",
+ kw:["oficial de protección de datos","responsable"]},
+
+{id:"I-04", marco:"ISO 27701", ref:"ISO/IEC 27701:2019 · Cl. 6.13.1.5", titulo:"Respuesta a incidentes que afectan datos personales",
+ objetivo:"Confirmar que la gestión de incidentes determine si hay brecha de datos personales y active las notificaciones requeridas.",
+ evidencia:["Procedimiento de incidentes con criterio de brecha de PII","Registro de incidentes con datos afectados","Notificaciones a clientes o autoridades"],
+ prueba:"Inspección de una muestra de incidentes; re-ejecución mediante un simulacro.",
+ riesgo:"Brechas que no se reconocen como tales y no se notifican.",
+ kw:["incidentes","brechas"]},
+
+{id:"I-05", marco:"ISO 27701", ref:"ISO/IEC 27701:2019 · Cl. 7.2.1 y 7.2.2", titulo:"Propósito y base legal identificados",
+ objetivo:"Verificar que el responsable documente el propósito específico y la base legal de cada tratamiento de PII.",
+ evidencia:["Inventario de tratamientos con propósito y base legal","Aprobación de nuevos propósitos","Revisión periódica"],
+ prueba:"Inspección del inventario de tratamientos.",
+ riesgo:"Uso de datos para fines no declarados.",
+ kw:["finalidad","bases legales"]},
+
+{id:"I-06", marco:"ISO 27701", ref:"ISO/IEC 27701:2019 · Cl. 7.2.3 y 7.2.4", titulo:"Obtención y registro del consentimiento",
+ objetivo:"Comprobar que se determine cuándo se requiere consentimiento y que se obtenga y registre de forma demostrable.",
+ evidencia:["Criterios de cuándo pedir consentimiento","Registro de consentimientos","Versiones del texto de consentimiento"],
+ prueba:"CAATs para muestrear registros de la base y verificar su consentimiento.",
+ riesgo:"Consentimientos imposibles de probar ante un reclamo.",
+ kw:["consentimiento","autorización"]},
+
+{id:"I-07", marco:"ISO 27701", ref:"ISO/IEC 27701:2019 · Cl. 7.2.5", titulo:"Evaluación de impacto de privacidad",
+ objetivo:"Verificar que se haga una evaluación de impacto de privacidad cuando se planea un tratamiento nuevo o un cambio relevante.",
+ evidencia:["Procedimiento de evaluación de impacto","Evaluaciones realizadas","Acciones de mitigación aprobadas"],
+ prueba:"Inspección de las evaluaciones contra el listado de proyectos.",
+ riesgo:"Cambios que introducen riesgos de privacidad sin análisis previo.",
+ kw:["EIPD","riesgos"]},
+
+{id:"I-08", marco:"ISO 27701", ref:"ISO/IEC 27701:2019 · Cl. 7.2.6 y 7.2.8", titulo:"Contratos con encargados y registros del tratamiento",
+ objetivo:"Confirmar contratos con encargados que incluyan los controles del Anexo B y que se mantengan registros del tratamiento de PII.",
+ evidencia:["Contratos con cláusulas de privacidad","Registro de tratamientos de PII","Inventario de encargados"],
+ prueba:"Inspección de contratos y del registro de tratamientos.",
+ riesgo:"Encargados sin obligaciones y tratamientos sin trazabilidad.",
+ kw:["contrato","encargado","registro de actividades"]},
+
+{id:"I-09", marco:"ISO 27701", ref:"ISO/IEC 27701:2019 · Cl. 7.3.1 a 7.3.10", titulo:"Obligaciones con los titulares de PII",
+ objetivo:"Verificar que se informe al titular y se atiendan retiro del consentimiento, oposición, acceso, corrección, borrado, copia de sus datos y decisiones automatizadas.",
+ evidencia:["Información entregada al titular","Procedimiento de gestión de solicitudes (7.3.9)","Registros de solicitudes atendidas"],
+ prueba:"Re-ejecución de una solicitud de acceso y otra de borrado.",
+ riesgo:"Derechos del titular desatendidos.",
+ kw:["derechos del titular","revocatoria","decisiones automatizadas"]},
+
+{id:"I-10", marco:"ISO 27701", ref:"ISO/IEC 27701:2019 · Cl. 7.4.1 a 7.4.9", titulo:"Privacidad desde el diseño y por defecto",
+ objetivo:"Comprobar que se limite la recolección y el tratamiento, se asegure la calidad, se desidentifique, se fijen plazos de retención y se eliminen datos de forma segura.",
+ evidencia:["Objetivos de minimización (7.4.4)","Tabla de retención (7.4.7)","Registros de eliminación segura (7.4.8)"],
+ prueba:"CAATs para buscar datos sobrantes o vencidos; inspección de archivos temporales (7.4.6).",
+ riesgo:"Datos excesivos, desactualizados o conservados indefinidamente.",
+ kw:["privacidad por diseño","minimización","retención","seudonimización"]},
+
+{id:"I-11", marco:"ISO 27701", ref:"ISO/IEC 27701:2019 · Cl. 7.5.1 a 7.5.4", titulo:"Compartición, transferencia y divulgación de PII",
+ objetivo:"Verificar que se documente la base de las transferencias entre jurisdicciones, los países destino y los registros de transferencias y divulgaciones a terceros.",
+ evidencia:["Base legal de cada transferencia","Listado de países destino","Registro de divulgaciones a terceros"],
+ prueba:"Inspección de los registros de transferencias y divulgaciones.",
+ riesgo:"Datos compartidos sin control ni trazabilidad.",
+ kw:["transferencia internacional","terceros"]},
+
+{id:"I-12", marco:"ISO 27701", ref:"ISO/IEC 27701:2019 · Cl. 8.2.1 a 8.2.4", titulo:"Condiciones para el encargado (procesador)",
+ objetivo:"Confirmar que el encargado trate PII solo según el acuerdo con el cliente, no la use para fines propios ni marketing sin consentimiento, y avise de instrucciones infractoras.",
+ evidencia:["Acuerdos con clientes","Política que prohíbe usos propios","Comunicaciones sobre instrucciones infractoras"],
+ prueba:"Inspección de acuerdos e indagación con el área comercial.",
+ riesgo:"El encargado usa datos de clientes para sus propios fines.",
+ kw:["encargado","contrato"]},
+
+{id:"I-13", marco:"ISO 27701", ref:"ISO/IEC 27701:2019 · Cl. 8.5.6 a 8.5.8", titulo:"Subencargados (subcontratistas)",
+ objetivo:"Verificar que el encargado informe qué subcontratistas usa, los contrate solo con autorización del cliente y avise de cambios.",
+ evidencia:["Listado de subencargados comunicado al cliente","Autorizaciones del cliente","Notificaciones de cambio"],
+ prueba:"Inspección del listado frente a los contratos vigentes.",
+ riesgo:"Cadena de terceros sin control del responsable.",
+ kw:["subencargados","terceros"]},
+
+{id:"I-14", marco:"ISO 27701", ref:"ISO/IEC 27701:2019 · Anexo D", titulo:"Correspondencia con el GDPR",
+ objetivo:"Usar el mapeo del Anexo D para comprobar qué controles de la norma cubren cada artículo del GDPR y detectar vacíos.",
+ evidencia:["Matriz de correspondencia ISO 27701 ↔ GDPR ↔ Ley 1581","Brechas identificadas","Plan de cierre"],
+ prueba:"Inspección de la matriz de correspondencia.",
+ riesgo:"Creer que se cumple la ley por tener certificación, con vacíos sin cubrir.",
+ kw:["PIMS","GDPR"]}
+];
+const MARCOS={"Ley 1581":"var(--c1581)","Decreto 1377":"var(--c1377)","GDPR":"var(--cgdpr)","ISO 27701":"var(--ciso)"};
+const TECNICAS=[["Inspección",/inspecci/],["Indagación",/indagaci/],["Observación",/observaci/],["Re-ejecución",/re-?ejecuci/],["CAATs",/caat/]];
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/(\d)\.(?=\d)/g,"$1\u2024").replace(/[.,;:()·/\-–]/g," ").replace(/\u2024/g,".").replace(/\s+/g," ").trim();
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+FICHAS.forEach(f=>{
+  f.tecnicas=TECNICAS.filter(t=>t[1].test(norm(f.prueba).replace(/ /g,"-")+" "+norm(f.prueba))).map(t=>t[0]);
+  f.hay=" "+norm([f.id,f.marco,f.ref,f.titulo,f.objetivo,f.evidencia.join(" "),f.prueba,f.riesgo,f.kw.join(" ")].join(" "))+" ";
+  f.hayTop=" "+norm([f.ref,f.titulo,f.kw.join(" ")].join(" "))+" ";
+});
+const KW={};FICHAS.forEach(f=>f.kw.forEach(k=>(KW[k]=KW[k]||[]).push(f.id)));
+const KWS=Object.keys(KW).sort((a,b)=>a.localeCompare(b,"es"));
+const st={q:"",marco:null,tec:null,kw:null};
+const $=id=>document.getElementById(id);
+
+function chips(el,items,key){
+  items.forEach(v=>{const b=document.createElement("button");b.className="chip";b.textContent=v;b.dataset.v=v;
+    b.onclick=()=>{st[key]=st[key]===v?null:v;render()};el.appendChild(b)});
+}
+chips($("fMarco"),Object.keys(MARCOS),"marco");
+chips($("fTec"),TECNICAS.map(t=>t[0]),"tec");
+$("kwsub").textContent=KWS.length+" palabras clave estratégicas · haz clic para ver sus fichas";
+KWS.forEach(k=>{const n=KW[k].length;const b=document.createElement("button");
+  b.className="kw "+(n>=4?"w3":n>=3?"w2":"");b.dataset.k=k;b.innerHTML=esc(k)+"<b>"+n+"</b>";
+  b.onclick=()=>pickKw(k);$("cloud").appendChild(b)});
+
+function pickKw(k){st.kw=st.kw===k?null:k;render();window.scrollTo({top:0,behavior:"smooth"})}
+
+function tokens(){return norm(st.q).split(" ").filter(Boolean)}
+function matches(f,toks){return toks.every(t=>f.hay.includes(t))}
+function score(f,toks){let s=0;const p=" "+toks.join(" ")+" ";
+  if(toks.length>1&&f.hay.includes(p.trim()))s+=5;
+  toks.forEach(t=>{if(f.hayTop.includes(t))s+=3;if(f.hay.includes(" "+t+" "))s+=2;s+=1});return s}
+
+function accentRx(t){const m={a:"[aá]",e:"[eé]",i:"[ií]",o:"[oó]",u:"[uúü]",n:"[nñ]"};
+  return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/[aeioun]/g,c=>m[c])}
+function hl(text,toks){let h=esc(text);if(!toks.length)return h;
+  const rx=new RegExp("("+toks.filter(t=>t.length>1||/\d/.test(t)).map(accentRx).join("|")+")","gi");
+  return h.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,txt)=>tag?tag:txt.replace(rx,"<mark>$1</mark>"))}
+
+function card(f,toks){
+  return `<article class="card" style="--m:${MARCOS[f.marco]}">
+   <div class="top"><span class="ref">${hl(f.ref,toks)}</span><span class="id">${f.id}</span></div>
+   <h3>${hl(f.titulo,toks)}</h3>
+   <div class="f"><div class="t">Objetivo de control</div>${hl(f.objetivo,toks)}</div>
+   <div class="f"><div class="t">Evidencia esperada</div><ul>${f.evidencia.map(e=>"<li>"+hl(e,toks)+"</li>").join("")}</ul></div>
+   <div class="f"><div class="t">Prueba / técnica recomendada</div>${f.tecnicas.map(t=>`<span class="tec">${t}</span>`).join("")}<div>${hl(f.prueba,toks)}</div></div>
+   <div class="f r"><div class="t">Riesgo asociado</div>${hl(f.riesgo,toks)}</div>
+   <div class="tags">${f.kw.map(k=>`<button class="kw${st.kw===k?" on":""}" data-k="${esc(k)}">${esc(k)}</button>`).join("")}</div>
+  </article>`}
+
+function render(){
+  const toks=tokens();
+  let r=FICHAS.filter(f=>(!st.marco||f.marco===st.marco)&&(!st.tec||f.tecnicas.includes(st.tec))&&(!st.kw||f.kw.includes(st.kw))&&matches(f,toks));
+  if(toks.length)r=r.map(f=>[score(f,toks),f]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+  $("list").innerHTML=r.length?r.map(f=>card(f,toks)).join(""):
+   `<div class="empty">Sin fichas para esta búsqueda.<br>Prueba con una palabra clave del índice, un artículo (ej. <i>art 9</i>) o un numeral (ej. <i>7.2.5</i>).</div>`;
+  const act=[st.kw&&`palabra clave «${st.kw}»`,st.marco,st.tec,toks.length&&`«${st.q.trim()}»`].filter(Boolean);
+  $("count").innerHTML=`<span class="active">${r.length} de ${FICHAS.length} fichas</span>`+(act.length?" · "+esc(act.join(" · ")):"");
+  $("reset").hidden=!act.length;
+  document.querySelectorAll("#fMarco .chip").forEach(b=>b.classList.toggle("on",b.dataset.v===st.marco));
+  document.querySelectorAll("#fTec .chip").forEach(b=>b.classList.toggle("on",b.dataset.v===st.tec));
+  document.querySelectorAll("#cloud .kw").forEach(b=>b.classList.toggle("on",b.dataset.k===st.kw));
+  document.querySelectorAll("#list .tags .kw").forEach(b=>b.onclick=()=>pickKw(b.dataset.k));
+}
+$("q").addEventListener("input",e=>{st.q=e.target.value;render()});
+function resetAll(){st.q="";st.marco=st.tec=st.kw=null;$("q").value="";render();$("q").focus()}
+$("clear").onclick=resetAll;$("reset").onclick=resetAll;
+document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("q")){e.preventDefault();$("q").focus()}});
+render();
+</script>
+</body>
+</html>
